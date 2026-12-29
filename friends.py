@@ -42,6 +42,17 @@ def delete():
     except ValueError as e:
          print(e,"pls input a number")
 
+def list_friends():
+    rows = (db.execute("SELECT * FROM  friends").fetchall()) 
+
+        
+    if rows:
+        for row in rows:
+            print(row)         
+    else:
+        print("you have no friends")        
+
+
 while True:
     choice = input("make a choice:  ")
       
@@ -53,6 +64,9 @@ while True:
 
     elif choice == "3":
         delete()
+
+    elif choice == "4":
+         list_friends()
 
     elif choice == "q":
         break
